@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>에스트라 BM팀 26년 송년회</title>
+
+  <!-- Pretendard Font & Tailwind CSS -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Noto Sans KR', 'sans-serif'],
+          },
+          colors: {
+            pine: {
+              50: '#F2F7F4',
+              100: '#E0ECE5',
+              600: '#2D6A4F',
+              700: '#1B4332',
+              800: '#143326',
+            },
+            festive: {
+              red: '#C0392B',
+              redSoft: '#FDEDEC',
+              gold: '#C8A24D',
+              goldSoft: '#FCF8EC',
+              cream: '#FAF9F5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #F6F8F6;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(27, 67, 50, 0.05) 0%, transparent 35%),
+        radial-gradient(circle at 88% 12%, rgba(192, 57, 43, 0.045) 0%, transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(200, 162, 77, 0.05) 0%, transparent 40%);
+      color: #1F2937;
+      overflow-x: hidden;
+    }
+
+    /* Subtle falling snow animation (non-distracting) */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: rgba(200, 162, 77, 0.35);
+      user-select: none;
+      animation: snowfall linear infinite;
+    }
+    .snowflake.white {
+      color: rgba(27, 67, 50, 0.14);
+    }
+    @keyframes snowfall {
+      0% {
+        transform: translateY(-10px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      88% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(105vh) translateX(28px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5CE;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A89B;
+    }
+
+    /* Bulletin board pin shadow */
+    .bulletin-card {
+      background-image: radial-gradient(rgba(27, 67, 50, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Receipt serrated top/bottom accent */
+    .receipt-box {
+      box-shadow: 0 10px 30px -10px rgba(27, 67, 50, 0.12);
+    }
+
+    /* Remove number input spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Modal backdrop & card transition */
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    .modal-panel {
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .modal-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .modal-hidden .modal-panel {
+      transform: translateY(10px) scale(0.97);
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen relative">
+  <!-- Subtle Festive Snow Background -->
+  <div id="snow-container" class="snow-container" aria-hidden="true"></div>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- ==================== TOP HEADER ==================== -->
+    <header class="bg-white/90 backdrop-blur-md border border-pine-100 rounded-2xl shadow-sm p-5 sm:p-7 mb-7 relative overflow-hidden">
+      <!-- Subtle festive top ribbon -->
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-pine-700 via-festive-gold to-festive-red"></div>
+
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Left: Title & Sync Status -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-pine-50 border border-pine-100 text-2xl shadow-sm" aria-hidden="true">🎄</span>
+            <h1 id="header-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-pine-800">
+              에스트라 BM팀 26년 송년회
+            </h1>
+          </div>
+          <div class="flex items-center gap-2 pl-0.5">
+            <span id="sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 transition-colors">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span>DB 연결 중...</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Event Date & Live Countdown -->
+        <div class="md:text-right bg-pine-50/70 border border-pine-100 rounded-xl px-4 py-3 sm:px-5 sm:py-3.5 shrink-0">
+          <div id="header-event-date" class="text-sm sm:text-base font-bold text-pine-800 flex items-center md:justify-end gap-1.5">
+            <span>🗓️</span>
+            <span>2026년 12월 21일(월) 오후 5시</span>
+          </div>
+          <div id="countdown-display" class="mt-1.5 text-sm sm:text-base font-extrabold text-festive-red tracking-tight tabular-nums">
+            카운트다운 계산 중...
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== (1) 안내문 (주요 공지사항) ==================== -->
+    <section aria-labelledby="notice-heading" class="mb-8">
+      <div class="bg-festive-cream border border-festive-gold/40 rounded-2xl shadow-sm p-6 sm:p-7 relative overflow-hidden">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-festive-redSoft text-festive-red border border-festive-red/20">
+            주요 공지사항
+          </span>
+          <span class="text-xs text-gray-400 font-medium">안내문</span>
+        </div>
+
+        <h2 id="notice-heading" class="text-2xl sm:text-3xl font-extrabold text-pine-800 mb-4 tracking-tight">
+          <!-- Rendered from DATA_CONFIG -->
+        </h2>
+
+        <ul id="notice-details" class="space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+          <!-- Rendered from DATA_CONFIG -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== (2) 통합 준비 현황판 (Bulletin Board) ==================== -->
+    <section aria-labelledby="bulletin-heading" class="mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+        <div>
+          <h2 id="bulletin-heading" class="text-xl sm:text-2xl font-extrabold text-pine-800 flex items-center gap-2">
+            <span>📌</span>
+            <span>준비 현황판</span>
+            <span class="text-xs font-semibold text-pine-600 bg-pine-50 border border-pine-100 px-2.5 py-0.5 rounded-full">Bulletin Board</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">각 카테고리에서 항목을 바로 추가·수정·삭제하고, 신호등을 클릭해 상태를 변경할 수 있습니다.</p>
+        </div>
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-gray-600 bg-white px-3.5 py-2 rounded-xl border border-gray-200/80 shadow-sm">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>준비 중</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>준비 완료</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>준비 불가</span>
+        </div>
+      </div>
+
+      <!-- 5-Category Bulletin Board Grid -->
+      <div id="bulletin-board-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== (3) 구분선 ==================== -->
+    <div class="my-9 flex items-center gap-4" role="separator">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-festive-gold/40 to-festive-gold/40"></div>
+      <span class="text-xs font-bold tracking-widest uppercase text-festive-gold flex items-center gap-1.5">
+        <span>✨</span>
+        <span>지출 정산</span>
+        <span>✨</span>
+      </span>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-festive-gold/40 to-festive-gold/40"></div>
+    </div>
+
+    <!-- ==================== (4) 지출 계산서 ==================== -->
+    <section aria-labelledby="expense-heading" class="mb-12 w-full">
+      <div class="receipt-box bg-white border border-pine-100 rounded-2xl overflow-hidden w-full">
+        <!-- Top Header & Total Summary -->
+        <div class="bg-gradient-to-r from-pine-800 to-pine-700 text-white p-6 sm:p-7">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-festive-gold bg-white/10 px-2.5 py-1 rounded-full mb-2">
+                <span>🧾</span>
+                <span>준비 완료(초록색) 항목 자동 집계</span>
+              </div>
+              <h2 id="expense-heading" class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                지출 계산서
+              </h2>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-5 py-3.5 md:text-right shrink-0">
+              <div class="text-xs font-medium text-pine-100 whitespace-nowrap">결제 총액 (준비 완료 항목)</div>
+              <div id="expense-grand-total" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight tabular-nums whitespace-nowrap mt-0.5">
+                0원
+              </div>
+            </div>
+          </div>
+
+          <!-- Cardholder Subtotals -->
+          <div id="expense-card-subtotals" class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Itemized Expense List -->
+        <div class="p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold text-gray-700">지출 내역 리스트</h3>
+            <span id="expense-count-badge" class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+              0건
+            </span>
+          </div>
+
+          <div id="expense-list-container" class="w-full">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-gray-400 pb-6">
+      🎄 에스트라 BM팀 2026년 송년회 준비 대시보드 · 실시간 Firestore 동기화 지원
+    </footer>
+  </div>
+
+  <!-- ==================== 항목 추가 / 수정 모달 팝업 ==================== -->
+  <div
+    id="item-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-pine-800/40 backdrop-blur-xs"
+  >
+    <div class="modal-panel bg-white border border-pine-100 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-pine-50/80 border-b border-pine-100 px-5 py-4 flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-extrabold text-pine-800">항목 추가</h3>
+        <button
+          type="button"
+          id="modal-close-btn"
+          aria-label="닫기"
+          class="w-8 h-8 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-white/80 flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="item-modal-form" class="p-5 space-y-4">
+        <!-- 카테고리 선택 -->
+        <div>
+          <label for="modal-category" class="block text-xs font-bold text-gray-600 mb-1.5">카테고리</label>
+          <select
+            id="modal-category"
+            name="category"
+            class="w-full px-3.5 py-2.5 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pine-600/30 focus:border-pine-600 text-gray-800 font-medium"
+          >
+            <!-- Rendered from DATA_CONFIG -->
+          </select>
+        </div>
+
+        <!-- 종류 / 항목명 -->
+        <div>
+          <label for="modal-name" class="block text-xs font-bold text-gray-600 mb-1.5">
+            종류 / 항목명 <span class="text-festive-red">*</span>
+          </label>
+          <input
+            type="text"
+            id="modal-name"
+            name="name"
+            required
+            placeholder="예: 한우 등심, 치킨/피자, 마니또 선물"
+            class="w-full px-3.5 py-2.5 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pine-600/30 focus:border-pine-600"
+          />
+        </div>
+
+        <!-- 구매처 -->
+        <div>
+          <label for="modal-store" class="block text-xs font-bold text-gray-600 mb-1.5">구매처</label>
+          <input
+            type="text"
+            id="modal-store"
+            name="store"
+            placeholder="예: 코스트코, 배달의민족, 쿠팡 (선택)"
+            class="w-full px-3.5 py-2.5 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pine-600/30 focus:border-pine-600"
+          />
+        </div>
+
+        <!-- 준비 상태 (신호등) -->
+        <div>
+          <span class="block text-xs font-bold text-gray-600 mb-1.5">준비 상태</span>
+          <div id="modal-status-group" class="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              data-modal-status="pending"
+              class="modal-status-pill py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span>준비 중</span>
+            </button>
+            <button
+              type="button"
+              data-modal-status="done"
+              class="modal-status-pill py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span>준비 완료</span>
+            </button>
+            <button
+              type="button"
+              data-modal-status="unavailable"
+              class="modal-status-pill py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span>준비 불가</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 결제 금액 & 결제 카드 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modal-amount" class="block text-xs font-bold text-gray-600 mb-1.5">결제 금액</label>
+            <div class="relative flex items-center">
+              <input
+                type="number"
+                id="modal-amount"
+                name="amount"
+                min="0"
+                step="100"
+                placeholder="0"
+                class="w-full pl-3.5 pr-8 py-2.5 text-sm text-right tabular-nums bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pine-600/30 focus:border-pine-600"
+              />
+              <span class="absolute right-3 text-xs font-semibold text-gray-400 pointer-events-none">원</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="modal-card" class="block text-xs font-bold text-gray-600 mb-1.5">결제 카드</label>
+            <select
+              id="modal-card"
+              name="card"
+              class="w-full px-3 py-2.5 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pine-600/30 focus:border-pine-600 text-gray-700"
+            >
+              <!-- Rendered from DATA_CONFIG -->
+            </select>
+          </div>
+        </div>
+
+        <!-- 결제일시 -->
+        <div>
+          <label for="modal-paydate" class="block text-xs font-bold text-gray-600 mb-1.5">결제일시</label>
+          <input
+            type="date"
+            id="modal-paydate"
+            name="payDate"
+            class="w-full px-3.5 py-2.5 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pine-600/30 focus:border-pine-600 text-gray-700"
+          />
+        </div>
+
+        <!-- Modal Footer Buttons -->
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-gray-100">
+          <button
+            type="button"
+            id="modal-cancel-btn"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold text-gray-600 bg-gray-100 hover:bg-gray-200 transition"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            id="modal-submit-btn"
+            class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-pine-700 hover:bg-pine-800 active:scale-[0.99] shadow-sm transition"
+          >
+            추가
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container (No alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2.5rem)] pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      initializeFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      getDocs,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // === [데이터 수정 영역] 추후 코드 로직을 건드리지 않고 여기만 수정하세요 ===
+    // =========================================================================
+    const DATA_CONFIG = {
+      // 대시보드 기본 정보
+      eventTitle: "에스트라 BM팀 26년 송년회",
+      eventDateText: "2026년 12월 21일(월) 오후 5시",
+      eventTargetDate: "2026-12-21T17:00:00+09:00", // 카운트다운 기준 시점 (KST)
+
+      // (1) 안내문 내용
+      notice: {
+        title: "에스트라 BM팀 송년회🎉",
+        date: "2026년 12월 21일(월) 오후 5시",
+        location: "이태원 루프탑 파티룸 ’모쏘‘ (서울시 용산구 녹사평대로 46길 5, 3층)",
+        naverUrl: "https://naver.me/xLWnPP5v"
+      },
+
+      // 카테고리 목록 (순서 및 명칭 수정 가능)
+      categories: [
+        { id: "ingredients", number: "①", label: "식재료", icon: "🥩", placeholderName: "종류 입력 (예: 한우 등심)", placeholderStore: "구매처 입력 (예: 코스트코)" },
+        { id: "delivery",    number: "②", label: "배달 음식", icon: "🍕", placeholderName: "종류 입력 (예: 치킨/피자)", placeholderStore: "구매처 입력 (예: 배달의민족)" },
+        { id: "contents",    number: "③", label: "콘텐츠", icon: "🎲", placeholderName: "종류 입력 (예: 럭키드로우/게임)", placeholderStore: "구매처 입력 (예: 쿠팡)" },
+        { id: "gift",        number: "④", label: "선물", icon: "🎁", placeholderName: "종류 입력 (예: 마니또/기념 선물)", placeholderStore: "구매처 입력 (예: 올리브영)" },
+        { id: "etc",         number: "⑤", label: "기타", icon: "🥂", placeholderName: "종류 입력 (예: 일회용품/장식)", placeholderStore: "구매처 입력 (예: 다이소)" }
+      ],
+
+      // 결제 카드 옵션
+      cardOptions: ["강현서님", "장민정님", "별도 결제"],
+
+      // 신호등 상태 정의 (클릭 시 순서대로 순환)
+      statusOrder: ["pending", "done", "unavailable"],
+      statusMeta: {
+        pending: {
+          label: "준비 중",
+          dotClass: "bg-amber-400",
+          btnClass: "bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-300",
+          badgeClass: "bg-amber-50 text-amber-800 border-amber-200"
+        },
+        done: {
+          label: "준비 완료",
+          dotClass: "bg-emerald-500",
+          btnClass: "bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300",
+          badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200"
+        },
+        unavailable: {
+          label: "준비 불가",
+          dotClass: "bg-rose-500",
+          btnClass: "bg-rose-50 hover:bg-rose-100 text-rose-800 border-rose-300",
+          badgeClass: "bg-rose-50 text-rose-800 border-rose-200"
+        }
+      },
+
+      // Firestore 컬렉션명 & 로컬 백업 키
+      collectionName: "aestura_bm_2026_yearend_items",
+      localStorageKey: "aestura_bm_2026_yearend_cache_v1",
+      dbTimeoutMs: 6000
+    };
+    // =========================================================================
+    // === [데이터 수정 영역 끝] ================================================
+    // =========================================================================
+
+    // Google Firebase 설정
+    const firebaseConfig = {
+      apiKey: "AIzaSyCk_4V2zeydTl328F75i78_ZZ2P9R964xI",
+      authDomain: "pj-test-1147d.firebaseapp.com",
+      projectId: "pj-test-1147d",
+      storageBucket: "pj-test-1147d.firebasestorage.app",
+      messagingSenderId: "435463981096",
+      appId: "1:435463981096:web:97fd8398327b2ebe154d1d",
+      measurementId: "G-N8NNW2WBF9"
+    };
+
+    // 상태 변수
+    let db = null;
+    let items = [];
+    let isOnlineSync = false;
+    let editingItemId = null;
+    let modalSelectedStatus = "pending";
+
+    // ==================== 유틸리티 함수 ====================
+
+    /**
+     * Promise에 타임아웃을 적용하는 유틸리티
+     */
+    function withTimeout(promise, ms = DATA_CONFIG.dbTimeoutMs) {
+      let timerId;
+      const timeoutPromise = new Promise((_, reject) => {
+        timerId = setTimeout(() => reject(new Error("Firestore 요청 시간 초과")), ms);
+      });
+      return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timerId));
+    }
+
+    /**
+     * HTML 이스케이프 (XSS 방지)
+     */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * 숫자 금액을 원화 포맷으로 변환
+     */
+    function formatKRW(amount) {
+      const num = Number(amount) || 0;
+      return `${num.toLocaleString("ko-KR")}원`;
+    }
+
+    /**
+     * 날짜(YYYY-MM-DD)를 짧은 형식(MM/DD)으로 변환
+     */
+    function formatShortDate(dateStr) {
+      if (!dateStr) return "";
+      const parts = String(dateStr).split("-");
+      if (parts.length === 3) return `${parts[1]}/${parts[2]}`;
+      return dateStr;
+    }
+
+    /**
+     * 고유 ID 생성
+     */
+    function generateId() {
+      return `item_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    /**
+     * 로컬 스토리지 캐시 저장 / 불러오기
+     */
+    function saveLocalCache(list) {
+      try {
+        localStorage.setItem(DATA_CONFIG.localStorageKey, JSON.stringify(list));
+      } catch (e) {
+        console.warn("로컬 캐시 저장 실패:", e);
+      }
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(DATA_CONFIG.localStorageKey);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        console.warn("로컬 캐시 불러오기 실패:", e);
+        return [];
+      }
+    }
+
+    /**
+     * 동기화 상태 배지 업데이트
+     */
+    function setSyncStatus(mode, message) {
+      const badge = document.getElementById("sync-badge");
+      if (!badge) return;
+
+      const styles = {
+        online:  { cls: "bg-emerald-50 text-emerald-800 border-emerald-200", dot: "bg-emerald-500" },
+        syncing: { cls: "bg-blue-50 text-blue-800 border-blue-200", dot: "bg-blue-500 animate-pulse" },
+        offline: { cls: "bg-amber-50 text-amber-800 border-amber-200", dot: "bg-amber-400" }
+      };
+      const st = styles[mode] || styles.offline;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${st.cls}`;
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full ${st.dot}"></span><span>${escapeHtml(message)}</span>`;
+    }
+
+    /**
+     * 토스트 알림 표시 (alert/confirm 대체, 삭제 시 실행취소 버튼 지원)
+     */
+    function showToast(message, options = {}) {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const toast = document.createElement("div");
+      const bgClass = options.type === "error"
+        ? "bg-rose-700 text-white"
+        : "bg-pine-800 text-white";
+
+      toast.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
+
+      const msgSpan = document.createElement("span");
+      msgSpan.textContent = message;
+      toast.appendChild(msgSpan);
+
+      if (typeof options.onUndo === "function") {
+        const undoBtn = document.createElement("button");
+        undoBtn.type = "button";
+        undoBtn.textContent = "실행 취소";
+        undoBtn.className = "px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold shrink-0 transition";
+        undoBtn.addEventListener("click", () => {
+          options.onUndo();
+          toast.remove();
+        });
+        toast.appendChild(undoBtn);
+      }
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      const duration = options.duration || 3200;
+      setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.remove(), 300);
+      }, duration);
+    }
+
+    // ==================== 초기 UI 구성 ====================
+
+    /**
+     * 은은한 눈송이 배경 생성
+     */
+    function initSnowflakes() {
+      const container = document.getElementById("snow-container");
+      if (!container) return;
+      const symbols = ["❄", "✦", "•"];
+      const count = 22;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = `snowflake ${i % 2 === 0 ? "white" : ""}`;
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.fontSize = `${8 + Math.random() * 10}px`;
+        el.style.animationDuration = `${12 + Math.random() * 14}s`;
+        el.style.animationDelay = `${Math.random() * 12}s`;
+        container.appendChild(el);
+      }
+    }
+
+    /**
+     * 헤더 및 (1) 안내문 렌더링
+     */
+    function renderStaticConfig() {
+      document.title = DATA_CONFIG.eventTitle;
+      document.getElementById("header-title").textContent = DATA_CONFIG.eventTitle;
+      document.getElementById("header-event-date").innerHTML = `<span>🗓️</span><span>${escapeHtml(DATA_CONFIG.eventDateText)}</span>`;
+
+      // (1) 안내문
+      const { title, date, location, naverUrl } = DATA_CONFIG.notice;
+      document.getElementById("notice-heading").textContent = title;
+      document.getElementById("notice-details").innerHTML = `
+        <li class="flex items-start gap-2">
+          <span class="font-bold text-pine-700 shrink-0">- 일시:</span>
+          <span>${escapeHtml(date)}</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="font-bold text-pine-700 shrink-0">- 장소:</span>
+          <span>${escapeHtml(location)}</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="font-bold text-pine-700 shrink-0">- 네이버📍:</span>
+          <a href="${escapeHtml(naverUrl)}" target="_blank" rel="noopener noreferrer"
+             class="text-pine-600 hover:text-pine-800 underline decoration-pine-600/40 underline-offset-4 font-semibold break-all transition">
+            ${escapeHtml(naverUrl)} ↗
+          </a>
+        </li>
+      `;
+    }
+
+    /**
+     * 실시간 카운트다운 시계
+     */
+    function startCountdown() {
+      const targetTime = new Date(DATA_CONFIG.eventTargetDate).getTime();
+      const display = document.getElementById("countdown-display");
+
+      function update() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (diff <= 0) {
+          display.textContent = "🎉 송년회가 시작되었습니다!";
+          display.className = "mt-1.5 text-sm sm:text-base font-extrabold text-emerald-700 tracking-tight";
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        const pad = (n) => String(n).padStart(2, "0");
+        display.textContent = `D-${days} | ${days}일 ${pad(hours)}시간 ${pad(minutes)}분 ${pad(seconds)}초 남음`;
+      }
+
+      update();
+      setInterval(update, 1000);
+    }
+
+    // ==================== 렌더링 함수 ====================
+
+    /**
+     * (2) 통합 준비 현황판 (Bulletin Board) 렌더링
+     * 각 카테고리 헤더에 '+ 추가' 버튼, 각 항목에 신호등 토글 / 정보 / '수정'·'삭제' 버튼 포함
+     */
+    function renderBulletinBoard() {
+      const grid = document.getElementById("bulletin-board-grid");
+      if (!grid) return;
+
+      grid.innerHTML = DATA_CONFIG.categories.map((cat) => {
+        const catItems = items.filter((item) => item.category === cat.id);
+        const doneCount = catItems.filter((item) => item.status === "done").length;
+
+        const listHtml = catItems.length === 0
+          ? `<div class="py-7 text-center text-xs sm:text-sm text-gray-400">
+               아직 등록된 항목이 없습니다.<br/>
+               <span class="text-[11px] text-gray-400/80">우측 상단 '+ 추가' 버튼으로 등록해 보세요.</span>
+             </div>`
+          : `<ul class="divide-y divide-gray-100">
+              ${catItems.map((item) => {
+                const idStr = String(item.id);
+                const st = DATA_CONFIG.statusMeta[item.status] || DATA_CONFIG.statusMeta.pending;
+
+                // 결제 금액 / 카드 / 날짜가 있을 때만 컴팩트 메타 라인 생성
+                const metaParts = [];
+                if (Number(item.amount) > 0) metaParts.push(formatKRW(item.amount));
+                if (item.card) metaParts.push(item.card);
+                if (item.payDate) metaParts.push(formatShortDate(item.payDate));
+                const metaLine = metaParts.join(" · ");
+
+                return `
+                  <li class="py-2.5 flex items-center justify-between gap-2">
+                    <!-- 좌측: 클릭 가능한 신호등 버튼 + 종류/구매처/결제 요약 -->
+                    <div class="flex items-start gap-2 min-w-0 flex-1">
+                      <button
+                        type="button"
+                        data-action="toggle-status"
+                        data-item-id="${escapeHtml(idStr)}"
+                        title="클릭하여 상태 변경 (${escapeHtml(st.label)})"
+                        class="status-btn mt-0.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold transition active:scale-95 shrink-0 ${st.btnClass}"
+                      >
+                        <span class="w-2 h-2 rounded-full ${st.dotClass} ring-1 ring-white"></span>
+                        <span>${escapeHtml(st.label)}</span>
+                      </button>
+
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-baseline gap-1.5 min-w-0">
+                          <span class="font-bold text-gray-800 text-sm truncate">${escapeHtml(item.name)}</span>
+                          ${item.store ? `<span class="text-[11px] text-gray-400 truncate shrink-0 max-w-[45%]">· ${escapeHtml(item.store)}</span>` : ""}
+                        </div>
+                        ${metaLine ? `<div class="text-[11px] text-pine-700/80 font-medium truncate mt-0.5 tabular-nums">${escapeHtml(metaLine)}</div>` : ""}
+                      </div>
+                    </div>
+
+                    <!-- 우측: 수정 / 삭제 버튼 -->
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        data-action="edit-item"
+                        data-item-id="${escapeHtml(idStr)}"
+                        class="px-2 py-1 rounded-lg text-[11px] font-semibold text-pine-700 bg-pine-50 hover:bg-pine-100 border border-pine-200/70 whitespace-nowrap transition"
+                      >
+                        수정
+                      </button>
+                      <button
+                        type="button"
+                        data-action="delete-item"
+                        data-item-id="${escapeHtml(idStr)}"
+                        class="px-2 py-1 rounded-lg text-[11px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 whitespace-nowrap transition"
+                      >
+                        삭제
+                      </button>
+                    </div>
+                  </li>
+                `;
+              }).join("")}
+            </ul>`;
+
+        return `
+          <div class="bulletin-card bg-white border border-pine-100 rounded-2xl shadow-sm p-5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-2 border-b border-pine-100/80">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-lg shrink-0" aria-hidden="true">${cat.icon}</span>
+                <h3 class="text-base font-extrabold text-pine-800 truncate">${cat.number} ${escapeHtml(cat.label)}</h3>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pine-50 text-pine-700 border border-pine-100 shrink-0">
+                  총 ${catItems.length}
+                </span>
+                ${catItems.length > 0 ? `
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 shrink-0">
+                    완료 ${doneCount}
+                  </span>
+                ` : ""}
+              </div>
+              <button
+                type="button"
+                data-action="open-add-modal"
+                data-category-id="${escapeHtml(cat.id)}"
+                class="px-2.5 py-1 rounded-xl bg-pine-700 hover:bg-pine-800 active:scale-95 text-white text-xs font-bold shadow-xs whitespace-nowrap shrink-0 transition"
+              >
+                + 추가
+              </button>
+            </div>
+            <div class="flex-1">
+              ${listHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /**
+     * (4) 지출 계산서 렌더링 ('준비 완료' 상태 항목만 집계)
+     */
+    function renderExpenseCalculator() {
+      const doneItems = items.filter((item) => item.status === "done");
+      const grandTotal = doneItems.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+
+      document.getElementById("expense-grand-total").textContent = formatKRW(grandTotal);
+      document.getElementById("expense-count-badge").textContent = `${doneItems.length}건`;
+
+      // 카드별 소계 계산
+      const cardTotals = {};
+      DATA_CONFIG.cardOptions.forEach((c) => { cardTotals[c] = 0; });
+      let unassignedTotal = 0;
+
+      doneItems.forEach((item) => {
+        const amt = Number(item.amount) || 0;
+        if (item.card && Object.prototype.hasOwnProperty.call(cardTotals, item.card)) {
+          cardTotals[item.card] += amt;
+        } else {
+          unassignedTotal += amt;
+        }
+      });
+
+      const subtotalsEl = document.getElementById("expense-card-subtotals");
+      subtotalsEl.innerHTML = [
+        ...DATA_CONFIG.cardOptions.map(
+          (card) => `
+            <div class="inline-flex items-center gap-1.5 bg-white/10 border border-white/10 px-3 py-1.5 rounded-lg whitespace-nowrap">
+              <span class="text-pine-100">💳 ${escapeHtml(card)}:</span>
+              <span class="font-bold text-white tabular-nums">${formatKRW(cardTotals[card])}</span>
+            </div>
+          `
+        ),
+        ...(unassignedTotal > 0 ? [`
+          <div class="inline-flex items-center gap-1.5 bg-white/10 border border-white/10 px-3 py-1.5 rounded-lg whitespace-nowrap">
+            <span class="text-pine-100">미지정:</span>
+            <span class="font-bold text-white tabular-nums">${formatKRW(unassignedTotal)}</span>
+          </div>
+        `] : [])
+      ].join("");
+
+      // 지출 상세 내역 리스트
+      const listContainer = document.getElementById("expense-list-container");
+      if (doneItems.length === 0) {
+        listContainer.innerHTML = `
+          <div class="py-10 px-4 text-center bg-gray-50/70 rounded-xl border border-dashed border-gray-200">
+            <p class="text-sm font-semibold text-gray-500">아직 '준비 완료(초록색)'로 표시된 항목이 없습니다.</p>
+            <p class="text-xs text-gray-400 mt-1">위 준비 현황판에서 신호등을 초록색으로 변경하면 이곳에 자동 합산됩니다.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const categoryMap = Object.fromEntries(DATA_CONFIG.categories.map((c) => [c.id, c]));
+
+      listContainer.innerHTML = `
+        <div class="w-full overflow-x-auto rounded-xl border border-gray-100">
+          <table class="w-full min-w-[540px] text-left border-collapse">
+            <thead>
+              <tr class="bg-pine-50/60 border-b border-gray-200 text-xs font-bold text-gray-600">
+                <th class="py-2.5 px-3 whitespace-nowrap">카테고리</th>
+                <th class="py-2.5 px-3">항목명 / 구매처</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">결제 카드</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">결제일시</th>
+                <th class="py-2.5 px-3 text-right whitespace-nowrap">결제 금액</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-sm bg-white">
+              ${doneItems.map((item) => {
+                const cat = categoryMap[item.category];
+                return `
+                  <tr class="hover:bg-pine-50/40 transition">
+                    <td class="py-3 px-3 whitespace-nowrap align-middle">
+                      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-pine-50 text-pine-700 border border-pine-100">
+                        ${cat ? `${cat.icon} ${escapeHtml(cat.label)}` : escapeHtml(item.category)}
+                      </span>
+                    </td>
+                    <td class="py-3 px-3 align-middle" style="word-break: keep-all;">
+                      <div class="font-bold text-gray-800">${escapeHtml(item.name)}</div>
+                      ${item.store ? `<div class="text-xs text-gray-400 mt-0.5">${escapeHtml(item.store)}</div>` : ""}
+                    </td>
+                    <td class="py-3 px-3 whitespace-nowrap align-middle text-gray-600 text-xs sm:text-sm">
+                      ${item.card ? `<span class="font-medium text-pine-700">${escapeHtml(item.card)}</span>` : `<span class="text-gray-400">-</span>`}
+                    </td>
+                    <td class="py-3 px-3 whitespace-nowrap align-middle text-gray-600 text-xs sm:text-sm tabular-nums">
+                      ${item.payDate ? escapeHtml(item.payDate) : `<span class="text-gray-400">-</span>`}
+                    </td>
+                    <td class="py-3 px-3 whitespace-nowrap align-middle text-right font-extrabold text-pine-800 tabular-nums">
+                      ${formatKRW(item.amount)}
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /**
+     * 전체 동적 섹션 일괄 렌더링
+     */
+    function renderAll() {
+      renderBulletinBoard();
+      renderExpenseCalculator();
+    }
+
+    // ==================== 모달 팝업 제어 ====================
+
+    /**
+     * 모달 내 선택형 옵션(카테고리, 결제 카드) 초기화
+     */
+    function initModalSelectOptions() {
+      const catSelect = document.getElementById("modal-category");
+      if (catSelect) {
+        catSelect.innerHTML = DATA_CONFIG.categories
+          .map((cat) => `<option value="${escapeHtml(cat.id)}">${cat.number} ${escapeHtml(cat.label)}</option>`)
+          .join("");
+      }
+
+      const cardSelect = document.getElementById("modal-card");
+      if (cardSelect) {
+        cardSelect.innerHTML = [
+          `<option value="">선택 안 함</option>`,
+          ...DATA_CONFIG.cardOptions.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        ].join("");
+      }
+    }
+
+    /**
+     * 모달 내 신호등(준비 상태) 버튼 활성화 스타일 반영
+     */
+    function setModalStatus(status) {
+      modalSelectedStatus = DATA_CONFIG.statusMeta[status] ? status : "pending";
+      const pills = document.querySelectorAll(".modal-status-pill");
+      pills.forEach((pill) => {
+        const stKey = pill.dataset.modalStatus;
+        const isSelected = stKey === modalSelectedStatus;
+        const meta = DATA_CONFIG.statusMeta[stKey];
+        if (isSelected && meta) {
+          pill.className = `modal-status-pill py-2 px-2 rounded-xl border-2 text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-xs ${meta.btnClass}`;
+        } else {
+          pill.className = "modal-status-pill py-2 px-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-gray-500 text-xs font-semibold flex items-center justify-center gap-1.5 transition";
+        }
+      });
+    }
+
+    /**
+     * 항목 추가/수정 모달 열기
+     */
+    function openItemModal({ mode, categoryId = null, item = null }) {
+      const modal = document.getElementById("item-modal");
+      const titleEl = document.getElementById("modal-title");
+      const submitBtn = document.getElementById("modal-submit-btn");
+      const catSelect = document.getElementById("modal-category");
+      const nameInput = document.getElementById("modal-name");
+      const storeInput = document.getElementById("modal-store");
+      const amountInput = document.getElementById("modal-amount");
+      const cardSelect = document.getElementById("modal-card");
+      const dateInput = document.getElementById("modal-paydate");
+
+      if (mode === "edit" && item) {
+        editingItemId = String(item.id);
+        titleEl.textContent = "항목 수정";
+        submitBtn.textContent = "수정 완료";
+        catSelect.value = item.category || DATA_CONFIG.categories[0].id;
+        nameInput.value = item.name || "";
+        storeInput.value = item.store || "";
+        amountInput.value = Number(item.amount) > 0 ? Number(item.amount) : "";
+        cardSelect.value = item.card || "";
+        dateInput.value = item.payDate || "";
+        setModalStatus(item.status || "pending");
+      } else {
+        editingItemId = null;
+        const targetCat = DATA_CONFIG.categories.find((c) => c.id === categoryId) || DATA_CONFIG.categories[0];
+        titleEl.textContent = `[${targetCat.label}] 항목 추가`;
+        submitBtn.textContent = "추가";
+        catSelect.value = targetCat.id;
+        nameInput.value = "";
+        nameInput.placeholder = targetCat.placeholderName || "종류 / 항목명 입력";
+        storeInput.value = "";
+        storeInput.placeholder = targetCat.placeholderStore || "구매처 입력 (선택)";
+        amountInput.value = "";
+        cardSelect.value = "";
+        dateInput.value = "";
+        setModalStatus("pending");
+      }
+
+      modal.classList.remove("modal-hidden");
+      setTimeout(() => nameInput.focus(), 50);
+    }
+
+    /**
+     * 모달 닫기
+     */
+    function closeItemModal() {
+      const modal = document.getElementById("item-modal");
+      if (modal) modal.classList.add("modal-hidden");
+      editingItemId = null;
+    }
+
+    /**
+     * 모달 이벤트 바인딩 (닫기, ESC, 백드롭 클릭, 상태 선택, 폼 제출)
+     */
+    function initModalEvents() {
+      const modal = document.getElementById("item-modal");
+      const form = document.getElementById("item-modal-form");
+      const closeBtn = document.getElementById("modal-close-btn");
+      const cancelBtn = document.getElementById("modal-cancel-btn");
+      const statusGroup = document.getElementById("modal-status-group");
+
+      closeBtn?.addEventListener("click", closeItemModal);
+      cancelBtn?.addEventListener("click", closeItemModal);
+
+      // 백드롭 클릭 시 닫기
+      modal?.addEventListener("click", (e) => {
+        if (e.target === modal) closeItemModal();
+      });
+
+      // ESC 키로 닫기
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && !modal.classList.contains("modal-hidden")) {
+          closeItemModal();
+        }
+      });
+
+      // 준비 상태 pill 선택
+      statusGroup?.addEventListener("click", (e) => {
+        const pill = e.target.closest(".modal-status-pill");
+        if (!pill) return;
+        setModalStatus(pill.dataset.modalStatus);
+      });
+
+      // 폼 저장 (추가 또는 수정)
+      form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const category = document.getElementById("modal-category").value;
+        const name = document.getElementById("modal-name").value.trim();
+        const store = document.getElementById("modal-store").value.trim();
+        const amount = Math.max(0, Number(document.getElementById("modal-amount").value) || 0);
+        const card = document.getElementById("modal-card").value;
+        const payDate = document.getElementById("modal-paydate").value;
+        const status = modalSelectedStatus;
+
+        if (!name) return;
+
+        const targetId = editingItemId;
+        closeItemModal();
+
+        if (targetId) {
+          await updateItemFields(targetId, { category, name, store, status, amount, card, payDate }, true);
+          showToast(`'${name}' 항목이 수정되었습니다.`);
+        } else {
+          await addItem({ category, name, store, status, amount, card, payDate });
+          showToast(`'${name}' 항목이 추가되었습니다.`);
+        }
+      });
+    }
+
+    // ==================== 데이터 CRUD & Firestore 동기화 ====================
+
+    /**
+     * 새 항목 추가
+     */
+    async function addItem({ category, name, store, status = "pending", amount = 0, card = "", payDate = "" }) {
+      const newItem = {
+        id: generateId(),
+        category,
+        name,
+        store: store || "",
+        status,
+        amount: Number(amount) || 0,
+        card: card || "",
+        payDate: payDate || "",
+        createdAt: Date.now()
+      };
+
+      // 낙관적 UI 업데이트
+      items = [...items, newItem];
+      saveLocalCache(items);
+      renderAll();
+
+      if (!db) return;
+
+      try {
+        setSyncStatus("syncing", "동기화 중...");
+        await withTimeout(setDoc(doc(db, DATA_CONFIG.collectionName, newItem.id), newItem));
+        setSyncStatus("online", "실시간 DB 동기화 중");
+      } catch (err) {
+        console.error("Firestore 추가 오류:", err);
+        setSyncStatus("offline", "오프라인 로컬 모드 (동기화 지연)");
+        showToast("DB 저장이 지연되어 로컬에 임시 저장되었습니다.", { type: "error" });
+      }
+    }
+
+    /**
+     * 항목 필드 업데이트 (상태, 결제 금액, 카드, 일시 등)
+     */
+    async function updateItemFields(itemId, patch, immediateRender = true) {
+      const idStr = String(itemId);
+      const idx = items.findIndex((it) => String(it.id) === idStr);
+      if (idx === -1) return;
+
+      items[idx] = { ...items[idx], ...patch };
+      saveLocalCache(items);
+
+      if (immediateRender) {
+        renderAll();
+      } else {
+        renderBulletinBoard();
+        renderExpenseCalculator();
+      }
+
+      if (!db) return;
+
+      try {
+        setSyncStatus("syncing", "동기화 중...");
+        await withTimeout(updateDoc(doc(db, DATA_CONFIG.collectionName, idStr), patch));
+        setSyncStatus("online", "실시간 DB 동기화 중");
+      } catch (err) {
+        console.error("Firestore 수정 오류:", err);
+        setSyncStatus("offline", "오프라인 로컬 모드");
+      }
+    }
+
+    /**
+     * 항목 삭제 (실행 취소 토스트 제공)
+     */
+    async function deleteItem(itemId) {
+      const idStr = String(itemId);
+      const target = items.find((it) => String(it.id) === idStr);
+      if (!target) return;
+
+      items = items.filter((it) => String(it.id) !== idStr);
+      saveLocalCache(items);
+      renderAll();
+
+      showToast(`'${target.name}' 항목이 삭제되었습니다.`, {
+        duration: 4500,
+        onUndo: async () => {
+          items = [...items, target].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          saveLocalCache(items);
+          renderAll();
+          if (db) {
+            try {
+              setSyncStatus("syncing", "복구 동기화 중...");
+              await withTimeout(setDoc(doc(db, DATA_CONFIG.collectionName, target.id), target));
+              setSyncStatus("online", "실시간 DB 동기화 중");
+            } catch (err) {
+              console.error("Firestore 복구 오류:", err);
+              setSyncStatus("offline", "오프라인 로컬 모드");
+            }
+          }
+        }
+      });
+
+      if (!db) return;
+
+      try {
+        setSyncStatus("syncing", "동기화 중...");
+        await withTimeout(deleteDoc(doc(db, DATA_CONFIG.collectionName, idStr)));
+        setSyncStatus("online", "실시간 DB 동기화 중");
+      } catch (err) {
+        console.error("Firestore 삭제 오류:", err);
+        setSyncStatus("offline", "오프라인 로컬 모드");
+      }
+    }
+
+    /**
+     * 준비 현황판 이벤트 위임 (+ 추가, 신호등 토글, 수정, 삭제)
+     */
+    function bindBulletinEvents() {
+      const grid = document.getElementById("bulletin-board-grid");
+      if (!grid) return;
+
+      grid.addEventListener("click", (e) => {
+        // 1) 카테고리 '+ 추가' 버튼 -> 모달 열기
+        const addBtn = e.target.closest('[data-action="open-add-modal"]');
+        if (addBtn) {
+          openItemModal({ mode: "add", categoryId: addBtn.dataset.categoryId });
+          return;
+        }
+
+        // 2) 신호등 버튼 -> 상태 즉시 순환
+        const statusBtn = e.target.closest('[data-action="toggle-status"]');
+        if (statusBtn) {
+          const itemId = String(statusBtn.dataset.itemId);
+          const item = items.find((it) => String(it.id) === itemId);
+          if (!item) return;
+          const currentIdx = DATA_CONFIG.statusOrder.indexOf(item.status);
+          const nextStatus = DATA_CONFIG.statusOrder[(currentIdx + 1) % DATA_CONFIG.statusOrder.length];
+          updateItemFields(itemId, { status: nextStatus }, true);
+          return;
+        }
+
+        // 3) '수정' 버튼 -> 기존 값 채운 모달 열기
+        const editBtn = e.target.closest('[data-action="edit-item"]');
+        if (editBtn) {
+          const itemId = String(editBtn.dataset.itemId);
+          const item = items.find((it) => String(it.id) === itemId);
+          if (!item) return;
+          openItemModal({ mode: "edit", item });
+          return;
+        }
+
+        // 4) '삭제' 버튼 -> 즉시 삭제 + 실행 취소 토스트
+        const deleteBtn = e.target.closest('[data-action="delete-item"]');
+        if (deleteBtn) {
+          const itemId = String(deleteBtn.dataset.itemId);
+          deleteItem(itemId);
+        }
+      });
+    }
+
+    /**
+     * Firestore 초기화 (initializeFirestore + 타임아웃 처리 + 실시간 구독)
+     */
+    async function initFirestoreSync() {
+      // 먼저 로컬 캐시로 즉시 화면 표시 (체감 로딩 0ms)
+      items = loadLocalCache();
+      renderAll();
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        // 기업/사내 네트워크 환경에서도 즉시 동기화되도록 Long Polling 활성화
+        db = initializeFirestore(app, {
+          experimentalForceLongPolling: true
+        });
+
+        const colRef = collection(db, DATA_CONFIG.collectionName);
+        const q = query(colRef, orderBy("createdAt", "asc"));
+
+        // 초기 연결 확인 (타임아웃 적용)
+        setSyncStatus("syncing", "DB 연결 중...");
+        const initialSnap = await withTimeout(getDocs(q), DATA_CONFIG.dbTimeoutMs);
+        const remoteItems = initialSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+        items = remoteItems;
+        saveLocalCache(items);
+        isOnlineSync = true;
+        setSyncStatus("online", "실시간 DB 동기화 중");
+        renderAll();
+
+        // 실시간 변경사항 구독 (다른 팀원이 수정 시 즉시 반영)
+        onSnapshot(
+          q,
+          (snapshot) => {
+            const updated = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            items = updated;
+            saveLocalCache(items);
+            isOnlineSync = true;
+            setSyncStatus("online", "실시간 DB 동기화 중");
+            renderAll();
+          },
+          (error) => {
+            console.error("Firestore 실시간 구독 오류:", error);
+            isOnlineSync = false;
+            setSyncStatus("offline", "오프라인 로컬 모드");
+          }
+        );
+      } catch (err) {
+        console.warn("Firestore 연결 타임아웃 또는 실패 (로컬 모드로 동작):", err);
+        isOnlineSync = false;
+        setSyncStatus("offline", "오프라인 로컬 모드 (로컬 저장됨)");
+      }
+    }
+
+    // ==================== 앱 실행 ====================
+    initSnowflakes();
+    renderStaticConfig();
+    startCountdown();
+    initModalSelectOptions();
+    initModalEvents();
+    bindBulletinEvents();
+    initFirestoreSync();
+  </script>
+</body>
+</html>
